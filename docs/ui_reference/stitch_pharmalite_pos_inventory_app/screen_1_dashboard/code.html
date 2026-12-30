@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#F7FAF8",
+            "surface": "#F7FAF8",
+            "surface-card": "#FFFFFF",
+            "primary": "#16845B",
+            "primary-dark": "#0F5F41",
+            "primary-light": "#E8F5EF",
+            "on-primary": "#FFFFFF",
+            "on-surface": "#121C18",
+            "on-surface-variant": "#5B6C64",
+            "outline-subtle": "#E4ECE7",
+            "error": "#BA1A1A",
+            "error-subtle": "#FEF2F2",
+            "amber-subtle": "#FFFBEB",
+            "amber-text": "#B45309"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #F7FAF8;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style>undefined</style></head>
+<body class="bg-background font-sans text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-light selection:text-primary">
+<!-- Status Bar & Top App Bar -->
+<header class="fixed top-0 inset-x-0 z-40 bg-[#F7FAF8]/90 backdrop-blur-md border-b border-outline-subtle/70">
+<!-- iOS Time & Status -->
+<div class="h-6 pt-1 px-5 flex items-center justify-between text-on-surface-variant text-[12px] font-semibold select-none">
+<span>09:41</span>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- Header: Greeting, Pharmacy info, Notification & Avatar -->
+<div class="h-16 px-5 flex items-center justify-between">
+<div>
+<p class="text-xs font-medium text-on-surface-variant tracking-normal">Good morning,</p>
+<h1 class="text-base font-bold text-on-surface tracking-tight mt-0.5">Al-Shifa Pharmacy <span class="text-on-surface-variant font-normal text-xs">• Counter 01</span></h1>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-white border border-outline-subtle flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-white"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-xs">
+          AT
+        </div>
+</div>
+</div>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 w-full max-w-lg mx-auto pt-24 pb-28 px-5 space-y-4">
+<!-- Financial Overview: Clean Unified Card -->
+<section class="bg-surface-card rounded-2xl p-4 border border-outline-subtle shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between pb-3 border-b border-outline-subtle">
+<span class="text-xs font-medium uppercase tracking-wider text-on-surface-variant">Today's Performance</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-medium text-primary bg-primary-light px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Live Sync
+        </span>
+</div>
+<div class="grid grid-cols-2 divide-x divide-outline-subtle pt-3">
+<!-- Net Sales -->
+<div class="pr-3">
+<p class="text-xs font-medium text-on-surface-variant">Net Sales</p>
+<p class="text-xl font-bold text-on-surface mt-1 tracking-tight">Rs. 12,500</p>
+<div class="flex items-center gap-1 mt-1 text-primary">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span class="text-xs font-semibold">+14.2%</span>
+<span class="text-[11px] text-on-surface-variant">vs y'day</span>
+</div>
+</div>
+<!-- Gross Profit (Owner only with subtle lock) -->
+<div class="pl-3">
+<div class="flex items-center gap-1">
+<p class="text-xs font-medium text-on-surface-variant">Gross Profit</p>
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant/70" title="Visible to Owner">lock</span>
+</div>
+<p class="text-xl font-bold text-primary mt-1 tracking-tight">Rs. 2,400</p>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant">
+<span class="text-xs font-semibold text-primary">19.2%</span>
+<span class="text-[11px]">margin</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Status Bar / Quick Stats (Side by Side) -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Low Stock Indicator -->
+<div class="bg-surface-card rounded-xl p-3.5 border border-outline-subtle shadow-[0_2px_6px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div>
+<span class="text-xs font-medium text-on-surface-variant block">Low Stock</span>
+<span class="text-base font-bold text-on-surface mt-0.5 block">8 Items</span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-amber-subtle text-amber-text flex items-center justify-center border border-amber-200/60">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+</div>
+<!-- Near Expiry Indicator -->
+<div class="bg-surface-card rounded-xl p-3.5 border border-outline-subtle shadow-[0_2px_6px_rgba(0,0,0,0.02)] flex items-center justify-between">
+<div>
+<span class="text-xs font-medium text-on-surface-variant block">Near Expiry</span>
+<span class="text-base font-bold text-error mt-0.5 block">4 Batches</span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-error-subtle text-error flex items-center justify-center border border-red-200/60">
+<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Bar -->
+<section class="pt-1">
+<div class="flex items-center gap-2.5">
+<!-- Primary Action: New Sale -->
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-dark py-3 px-4 rounded-xl flex items-center justify-between shadow-sm active:scale-[0.98] transition-all" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+<span class="text-sm font-semibold tracking-wide">New Sale</span>
+</div>
+<span class="material-symbols-outlined text-[18px] opacity-80">arrow_forward</span>
+</button>
+<!-- Secondary Action: Add Medicine -->
+<button class="bg-surface-card border border-outline-subtle text-on-surface hover:bg-white/80 py-3 px-3 rounded-xl flex items-center gap-1.5 active:scale-[0.97] transition-all shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button">
+<span class="material-symbols-outlined text-[19px] text-primary">add_circle</span>
+<span class="text-xs font-semibold whitespace-nowrap">Add Med</span>
+</button>
+<!-- Secondary Action: Receive Stock -->
+<button class="bg-surface-card border border-outline-subtle text-on-surface hover:bg-white/80 py-3 px-3 rounded-xl flex items-center gap-1.5 active:scale-[0.97] transition-all shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button">
+<span class="material-symbols-outlined text-[19px] text-primary">input</span>
+<span class="text-xs font-semibold whitespace-nowrap">Receive</span>
+</button>
+</div>
+</section>
+<!-- Recent Sales Section: Exactly 3 Clean Transactions -->
+<section class="bg-surface-card rounded-2xl p-4 border border-outline-subtle shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-sm font-bold text-on-surface tracking-tight">Recent Sales</h2>
+<span class="text-xs text-on-surface-variant font-medium">Today</span>
+</div>
+<div class="divide-y divide-outline-subtle">
+<!-- Transaction 1 -->
+<div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F7FAF8] border border-outline-subtle flex items-center justify-center text-on-surface font-semibold text-xs">
+              01
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface font-mono">#PL-8921</span>
+<span class="text-[11px] text-on-surface-variant">10:42 AM</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">3 items • Cash</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Rs. 850</p>
+<p class="text-[10px] text-primary font-medium flex items-center justify-end gap-0.5">
+<span>Profit: Rs. 175</span>
+</p>
+</div>
+</div>
+<!-- Transaction 2 -->
+<div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F7FAF8] border border-outline-subtle flex items-center justify-center text-on-surface font-semibold text-xs">
+              02
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface font-mono">#PL-8920</span>
+<span class="text-[11px] text-on-surface-variant">10:15 AM</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">2 items • Card / QR</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Rs. 1,200</p>
+<p class="text-[10px] text-primary font-medium flex items-center justify-end gap-0.5">
+<span>Profit: Rs. 240</span>
+</p>
+</div>
+</div>
+<!-- Transaction 3 -->
+<div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#F7FAF8] border border-outline-subtle flex items-center justify-center text-on-surface font-semibold text-xs">
+              03
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface font-mono">#PL-8919</span>
+<span class="text-[11px] text-on-surface-variant">09:48 AM</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">1 item • Cash</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Rs. 350</p>
+<p class="text-[10px] text-primary font-medium flex items-center justify-end gap-0.5">
+<span>Profit: Rs. 65</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- MD3 Bottom Navigation Bar with elevated New Sale Action -->
+<nav class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-xl border-t border-outline-subtle pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-around h-16 max-w-lg mx-auto px-4 relative">
+<!-- Nav: Home (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center flex-1 py-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[11px] font-semibold mt-0.5">Home</span>
+</a>
+<!-- Nav: Inventory -->
+<a class="flex flex-col items-center justify-center flex-1 py-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[23px]">inventory_2</span>
+<span class="text-[11px] font-medium mt-0.5">Inventory</span>
+</a>
+<!-- Center Elevated New Sale Button -->
+<div class="flex flex-col items-center justify-center flex-1 relative -top-3">
+<a class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_6px_16px_rgba(22,132,91,0.35)] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[26px]">receipt_long</span>
+</a>
+<span class="text-[10px] font-bold text-primary mt-1">Sale</span>
+</div>
+<!-- Nav: Reports -->
+<a class="flex flex-col items-center justify-center flex-1 py-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[23px]">bar_chart</span>
+<span class="text-[11px] font-medium mt-0.5">Reports</span>
+</a>
+<!-- Nav: Settings -->
+
+</div>
+<!-- Home Indicator line -->
+<div class="w-full flex justify-center pb-1.5 pt-0.5">
+<div class="w-28 h-1 bg-on-surface-variant/20 rounded-full"></div>
+</div>
+</nav>
+
+
+</body></html>
