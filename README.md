@@ -82,7 +82,7 @@ flutter doctor
 
 ### Step 1 — Clone the Repository & Install Packages
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/shoaib-mehsud/pharma_lite_app.git
 cd pharma_lite__app
 flutter pub get
 ```
